@@ -1,0 +1,366 @@
+{
+  "sys_psp.c": [
+    {
+      "line": 3,
+      "remove": 1,
+      "insert": []
+    },
+    {
+      "line": 12,
+      "remove": 1,
+      "insert": [
+        "PSP_MODULE_INFO(\"Prehistorik 2\", 0, 1, 0);"
+      ]
+    },
+    {
+      "line": 17,
+      "remove": 5,
+      "insert": []
+    },
+    {
+      "line": 23,
+      "remove": 3,
+      "insert": [
+        "static int shake_x, shake_y;"
+      ]
+    },
+    {
+      "line": 34,
+      "remove": 23,
+      "insert": [
+        "#include \"psp_sprites.inc\""
+      ]
+    },
+    {
+      "line": 66,
+      "remove": 2,
+      "insert": [
+        "\tif (fp) {",
+        "\t\tfprintf(fp, \"%s\\n\", s);",
+        "\t\tfclose(fp);",
+        "\t}"
+      ]
+    },
+    {
+      "line": 71,
+      "remove": 1,
+      "insert": [
+        "\t/* The main thread may be waiting on video or audio. */",
+        "\tsceKernelExitGame();"
+      ]
+    },
+    {
+      "line": 85,
+      "remove": 3,
+      "insert": []
+    },
+    {
+      "line": 106,
+      "remove": 0,
+      "insert": [
+        "\trender_set_sprites_clipping_rect(0, 0, SCREEN_W, SCREEN_H);"
+      ]
+    },
+    {
+      "line": 125,
+      "remove": 1,
+      "insert": [
+        "\tsceGuSync(GU_SYNC_FINISH, GU_SYNC_WHAT_DONE);"
+      ]
+    },
+    {
+      "line": 195,
+      "remove": 0,
+      "insert": [
+        "\tif (w <= 0 || h <= 0 || w > SCREEN_W || h > SCREEN_H) return;"
+      ]
+    },
+    {
+      "line": 198,
+      "remove": 0,
+      "insert": [
+        "\tif (dy != 0) memset(buffer, 0, dy * SCREEN_PITCH * sizeof(*buffer));",
+        "\tbuffer += dy * SCREEN_PITCH;"
+      ]
+    },
+    {
+      "line": 199,
+      "remove": 0,
+      "insert": [
+        "\t\tif (dx != 0) memset(buffer, 0, dx * sizeof(*buffer));"
+      ]
+    },
+    {
+      "line": 200,
+      "remove": 1,
+      "insert": [
+        "\t\t\tbuffer[dx + x] = _clut[*p++];"
+      ]
+    },
+    {
+      "line": 202,
+      "remove": 0,
+      "insert": [
+        "\t\tconst int right = dx + w;",
+        "\t\tif (right < SCREEN_W) memset(buffer + right, 0, (SCREEN_W - right) * sizeof(*buffer));",
+        "\t\tbuffer += SCREEN_PITCH;"
+      ]
+    },
+    {
+      "line": 203,
+      "remove": 0,
+      "insert": [
+        "\tconst int bottom = dy + h;",
+        "\tif (bottom < SCREEN_H) memset(buffer, 0, (SCREEN_H - bottom) * SCREEN_PITCH * sizeof(*buffer));"
+      ]
+    },
+    {
+      "line": 208,
+      "remove": 29,
+      "insert": [
+        "\t/* GU commands belong to the current frame's display list. */",
+        "\tsceGuOffset(2048 - SCREEN_W / 2 + shake_x, 2048 - SCREEN_H / 2 + shake_y);",
+        "\tdraw_sprites();"
+      ]
+    },
+    {
+      "line": 238,
+      "remove": 1,
+      "insert": [
+        "\tsceGuSync(GU_SYNC_FINISH, GU_SYNC_WHAT_DONE);"
+      ]
+    },
+    {
+      "line": 245,
+      "remove": 1,
+      "insert": [
+        "\tshake_x = dx;",
+        "\tshake_y = dy;"
+      ]
+    },
+    {
+      "line": 263,
+      "remove": 1,
+      "insert": [
+        "\tif (sceCtrlPeekBufferPositive(&data, 1) != 1) return;",
+        "\tconst unsigned exit_buttons = PSP_CTRL_START | PSP_CTRL_SELECT;",
+        "\tif ((data.Buttons & exit_buttons) == exit_buttons) {",
+        "\t\tg_sys.input.quit = true;",
+        "\t\treturn;",
+        "\t}"
+      ]
+    },
+    {
+      "line": 285,
+      "remove": 1,
+      "insert": [
+        "\tg_sys.input.digit1 = (data.Buttons & PSP_CTRL_START) != 0;",
+        "\tg_sys.input.digit2 = (data.Buttons & PSP_CTRL_TRIANGLE) != 0;"
+      ]
+    },
+    {
+      "line": 300,
+      "remove": 3,
+      "insert": [
+        "\treturn (uint32_t)(sceKernelGetSystemTimeWide() / 1000);"
+      ]
+    },
+    {
+      "line": 305,
+      "remove": 95,
+      "insert": [
+        "#include \"psp_audio.inc\""
+      ]
+    }
+  ],
+  "p2/game.c": [
+    {
+      "line": 88,
+      "remove": 0,
+      "insert": [
+        "#include \"psp_title_art.inc\"",
+        ""
+      ]
+    },
+    {
+      "line": 92,
+      "remove": 1,
+      "insert": [
+        "\t\tcopy_title_art(data + 768);"
+      ]
+    },
+    {
+      "line": 182,
+      "remove": 1,
+      "insert": []
+    },
+    {
+      "line": 209,
+      "remove": 1,
+      "insert": [
+        "\t\tcopy_title_art(data + 768);"
+      ]
+    }
+  ],
+  "p2/level.c": [
+    {
+      "line": 2938,
+      "remove": 3,
+      "insert": []
+    },
+    {
+      "line": 2944,
+      "remove": 17,
+      "insert": [
+        "\t\t\t/* Gate data was authored for the smaller DOS viewport. Snap to",
+        "\t\t\t * a reachable camera origin even when the PSP shows more tiles. */",
+        "\t\t\tconst int max_x = 256 - TILEMAP_SCREEN_W / 16;",
+        "\t\t\tconst int max_y = MAX(0, g_vars.tilemap.h - TILEMAP_SCREEN_H / 16);",
+        "\t\t\tg_vars.tilemap.x = MIN(gate->tilemap_pos & 255, max_x);",
+        "\t\t\tg_vars.tilemap.y = MIN(gate->tilemap_pos >> 8, max_y);",
+        "\t\t\tg_vars.tilemap.scroll_dx = 0;",
+        "\t\t\tg_vars.tilemap.scroll_dy = 0;",
+        "\t\t\tg_vars.tilemap.redraw_flag1 = 1;",
+        "\t\t\tg_vars.tilemap.redraw_flag2 = 1;"
+      ]
+    },
+    {
+      "line": 3876,
+      "remove": 0,
+      "insert": [
+        "\t\t/* Restore the scene on each draw buffer before rendering this frame's sprites. */",
+        "\t\tg_sys.copy_bitmap(g_res.background, 320, 200);"
+      ]
+    }
+  ],
+  "p2/screen.c": [
+    {
+      "line": 228,
+      "remove": 1,
+      "insert": [
+        "\tstruct sys_rect_t r[MAX_SPRITES] = {0};"
+      ]
+    },
+    {
+      "line": 285,
+      "remove": 1,
+      "insert": [
+        "\t\tg_sys.render_load_sprites(RENDER_SPR_GAME, count + (g_res.dos_demo ? 7 : 0), r, data, MAX_SPRITESHEET_W, current_y + max_h, 0x0, true);"
+      ]
+    }
+  ],
+  "p2/unpack.c": [
+    {
+      "line": 8,
+      "remove": 1,
+      "insert": [
+        "\tuint8_t *dst, *start, *end;",
+        "\tbool failed;"
+      ]
+    },
+    {
+      "line": 12,
+      "remove": 0,
+      "insert": [
+        "",
+        "static unsigned eat_read_byte(struct unpack_eat_t *u) {",
+        "\tconst int value = fgetc(u->fp);",
+        "\tif (value == EOF) {",
+        "\t\tu->failed = true;",
+        "\t\treturn 0;",
+        "\t}",
+        "\treturn (unsigned)value;",
+        "}",
+        "",
+        "static uint16_t eat_read_word(struct unpack_eat_t *u) {",
+        "\tconst unsigned low = eat_read_byte(u);",
+        "\treturn (uint16_t)(low | (eat_read_byte(u) << 8));",
+        "}"
+      ]
+    },
+    {
+      "line": 17,
+      "remove": 1,
+      "insert": [
+        "\t\tu->bits = eat_read_word(u);"
+      ]
+    },
+    {
+      "line": 44,
+      "remove": 0,
+      "insert": [
+        "\tif (u->failed) return;",
+        "\tif (offset >= 0 || -offset > u->dst - u->start) {",
+        "\t\tu->failed = true;",
+        "\t\treturn;",
+        "\t}",
+        "\tconst size_t left = (size_t)(u->end - u->dst);",
+        "\tif ((size_t)count > left) count = (int)left;"
+      ]
+    },
+    {
+      "line": 61,
+      "remove": 0,
+      "insert": [
+        "\tif (output_size <= 0) {",
+        "\t\tprint_error(\"Invalid EAT output size\");",
+        "\t\treturn 0;",
+        "\t}"
+      ]
+    },
+    {
+      "line": 67,
+      "remove": 1,
+      "insert": [
+        "\tu->dst = u->start = output_buffer;",
+        "\tu->end = output_buffer + output_size;"
+      ]
+    },
+    {
+      "line": 69,
+      "remove": 4,
+      "insert": [
+        "\tu->bits = eat_read_word(u);",
+        "\t/* The declared size is the DOS output boundary. A few valid streams",
+        "\t * (including GLACE.TRK) still contain tokens after this boundary. */",
+        "\twhile (u->dst < u->end && !u->failed) {",
+        "\t\twhile (u->dst < u->end && !u->failed && next_bit(u)) {",
+        "\t\t\tconst unsigned value = eat_read_byte(u);",
+        "\t\t\tif (!u->failed) *u->dst++ = (uint8_t)value;"
+      ]
+    },
+    {
+      "line": 74,
+      "remove": 0,
+      "insert": [
+        "\t\tif (u->failed || u->dst == u->end) break;"
+      ]
+    },
+    {
+      "line": 75,
+      "remove": 1,
+      "insert": [
+        "\t\tconst int offset_lo = eat_read_byte(u);"
+      ]
+    },
+    {
+      "line": 93,
+      "remove": 1,
+      "insert": [
+        "\t\t\t\tcopy_reference(u, eat_read_byte(u) + 17, offset_hi, offset_lo);"
+      ]
+    },
+    {
+      "line": 106,
+      "remove": 1,
+      "insert": [
+        "\tif (u->failed || u->dst != u->end) {",
+        "\t\tfree(output_buffer);",
+        "\t\tu->dst = NULL;",
+        "\t\tprint_error(\"Incomplete or invalid EAT stream\");",
+        "\t\treturn 0;",
+        "\t}"
+      ]
+    }
+  ]
+}

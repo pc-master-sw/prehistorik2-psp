@@ -1,0 +1,9 @@
+/out/
+/Game/
+__pycache__/
+*.SQZ
+*.sqz
+*.TRK
+*.trk
+*.PBP
+*.pbp
