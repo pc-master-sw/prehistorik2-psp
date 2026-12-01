@@ -4,6 +4,8 @@ Adaptación nativa de Prehistorik 2 (1993) para PlayStation Portable. Usa el mot
 
 La presentación de TITUS y el menú ocupan la pantalla completa y conservan las proporciones del arte. La adaptación corrige el parpadeo de GAME OVER y un bloqueo al salir de la caverna en el nivel 1.
 
+Durante la partida, **R** alterna entre la vista amplia y el zoom DOS. El zoom muestra un encuadre de 320 × 200 que sigue al personaje, con el HUD completo y márgenes laterales para conservar la proporción. El juego arranca en vista amplia.
+
 ## Compilar el EBOOT
 
 Necesitás Git, Bash, Python 3, Make y [PSPDEV con PSPSDK](https://github.com/pspdev/pspdev), incluido `libmodplug` para PSP. En Windows podés compilar desde WSL2 con el toolchain instalado allí.
@@ -33,13 +35,14 @@ Usá un conjunto de archivos DOS de una sola edición por instalación. La demo 
 | Abajo | Activar una puerta cuando el personaje está en posición |
 | Círculo | Saltar |
 | Cuadrado | Garrote durante el juego, avanzar en la intro o cerrar GAME OVER |
+| R | Alternar entre la vista amplia y el zoom DOS |
 | Start | Comenzar desde el menú |
 | Start + Select | Salir al menú de la PSP |
 | HOME y confirmar | Salir desde el diálogo del sistema |
 
 ## Estado de las pruebas
 
-La salida de la primera caverna se verificó en PSP física con la compilación anterior. La revisión publicada se probó en PPSSPP 1.20.4 con datos de la edición completa. Se comprobaron el menú, la presentación de TITUS, el fondo estable de GAME OVER, el retorno al menú y la salida de la caverna. Los cambios más recientes de video quedan pendientes de validar en PSP física.
+La salida de la primera caverna se verificó en PSP física con una compilación anterior. En PPSSPP 1.20.4 se comprobó el cambio de zoom con R, el HUD completo, la salida de la caverna con el zoom activo y el regreso al menú desde GAME OVER. El selector de zoom queda pendiente de validar en PSP física.
 
 ## Créditos
 

@@ -42,12 +42,13 @@ static void render_set_sprites_clipping_rect(int x, int y, int w, int h)
 
 static bool clip_sprite(const struct queued_sprite *sprite, struct sprite_vertex out[2])
 {
+    const struct sys_rect_t *clip = zoom_frame ? &zoom_source : &sprite_clip;
     const int xmax = sprite->x + sprite->image_width;
     const int ymax = sprite->y + sprite->image_height;
-    const int clip_xmax = sprite_clip.x + sprite_clip.w;
-    const int clip_ymax = sprite_clip.y + sprite_clip.h;
-    const int x0 = sprite->x > sprite_clip.x ? sprite->x : sprite_clip.x;
-    const int y0 = sprite->y > sprite_clip.y ? sprite->y : sprite_clip.y;
+    const int clip_xmax = clip->x + clip->w;
+    const int clip_ymax = clip->y + clip->h;
+    const int x0 = sprite->x > clip->x ? sprite->x : clip->x;
+    const int y0 = sprite->y > clip->y ? sprite->y : clip->y;
     const int x1 = xmax < clip_xmax ? xmax : clip_xmax;
     const int y1 = ymax < clip_ymax ? ymax : clip_ymax;
     if (x0 >= x1 || y0 >= y1) return false;
@@ -56,6 +57,12 @@ static bool clip_sprite(const struct queued_sprite *sprite, struct sprite_vertex
     const int u1 = sprite->flip ? xmax - x1 : x1 - sprite->x;
     out[0] = (struct sprite_vertex){u0, y0 - sprite->y, x0, y0, 0};
     out[1] = (struct sprite_vertex){u1, y1 - sprite->y, x1, y1, 0};
+    if (zoom_frame) {
+        for (int i = 0; i < 2; ++i) {
+            out[i].x = ZOOM_LEFT + ((out[i].x - clip->x) * ZOOM_W + DOS_W / 2) / DOS_W;
+            out[i].y = ((out[i].y - clip->y) * SCREEN_H + DOS_H / 2) / DOS_H;
+        }
+    }
     return true;
 }
 

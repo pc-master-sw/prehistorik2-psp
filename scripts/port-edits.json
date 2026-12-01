@@ -14,20 +14,24 @@
     },
     {
       "line": 17,
-      "remove": 5,
-      "insert": []
+      "remove": 4,
+      "insert": [
+        "static uint32_t _fb_offset;",
+        "static int shake_x, shake_y;"
+      ]
     },
     {
-      "line": 23,
-      "remove": 3,
+      "line": 22,
+      "remove": 8,
       "insert": [
-        "static int shake_x, shake_y;"
+        "enum { SCREEN_W = 480, SCREEN_H = 272, SCREEN_PITCH = 512 };"
       ]
     },
     {
       "line": 34,
       "remove": 23,
       "insert": [
+        "#include \"psp_zoom.inc\"",
         "#include \"psp_sprites.inc\""
       ]
     },
@@ -120,7 +124,8 @@
       "insert": [
         "\t/* GU commands belong to the current frame's display list. */",
         "\tsceGuOffset(2048 - SCREEN_W / 2 + shake_x, 2048 - SCREEN_H / 2 + shake_y);",
-        "\tdraw_sprites();"
+        "\tdraw_sprites();",
+        "\tzoom_frame = false;"
       ]
     },
     {
@@ -156,6 +161,13 @@
       "insert": [
         "\tg_sys.input.digit1 = (data.Buttons & PSP_CTRL_START) != 0;",
         "\tg_sys.input.digit2 = (data.Buttons & PSP_CTRL_TRIANGLE) != 0;"
+      ]
+    },
+    {
+      "line": 291,
+      "remove": 0,
+      "insert": [
+        "\t\tdos_zoom = !dos_zoom;"
       ]
     },
     {
@@ -225,11 +237,58 @@
       ]
     },
     {
+      "line": 3235,
+      "remove": 2,
+      "insert": [
+        "extern void psp_copy_gameplay_bitmap(const uint8_t *pixels, int player_x, int player_y);",
+        "",
+        "static void level_sync_frame(bool gameplay) {",
+        "\tif (gameplay) {",
+        "\t\tconst int x = g_vars.objects_tbl[1].x_pos - g_vars.tilemap.x * 16 - g_vars.tilemap.scroll_dx;",
+        "\t\tconst int y = g_vars.objects_tbl[1].y_pos - g_vars.tilemap.y * 16 - g_vars.tilemap.scroll_dy;",
+        "\t\tpsp_copy_gameplay_bitmap(g_res.vga, x, y);",
+        "\t} else {",
+        "\t\tg_sys.copy_bitmap(g_res.vga, GAME_SCREEN_W, GAME_SCREEN_H);",
+        "\t}"
+      ]
+    },
+    {
+      "line": 3240,
+      "remove": 0,
+      "insert": [
+        "}",
+        "",
+        "static void level_sync() {",
+        "\tlevel_sync_frame(false);"
+      ]
+    },
+    {
+      "line": 3453,
+      "remove": 1,
+      "insert": [
+        "\t\tlevel_sync_frame(true);"
+      ]
+    },
+    {
       "line": 3876,
       "remove": 0,
       "insert": [
         "\t\t/* Restore the scene on each draw buffer before rendering this frame's sprites. */",
         "\t\tg_sys.copy_bitmap(g_res.background, 320, 200);"
+      ]
+    },
+    {
+      "line": 3899,
+      "remove": 1,
+      "insert": [
+        "\tlevel_sync_frame(true);"
+      ]
+    },
+    {
+      "line": 3929,
+      "remove": 1,
+      "insert": [
+        "\t\tlevel_sync_frame(true);"
       ]
     }
   ],
